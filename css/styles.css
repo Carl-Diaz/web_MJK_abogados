@@ -66,9 +66,8 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 1.5rem;
-    max-width: 90%;
     width: 100%;
-    padding: 0 8px;
+    padding: 0 20px;
 }
 
 .navbar-brand {
@@ -79,7 +78,7 @@ body {
 }
 
 .logo {
-    height: 60px;
+    height: 45px;
     width: auto;
 }
 
@@ -88,12 +87,13 @@ body {
     font-size: 1.3rem;
     font-weight: 700;
     font-family: 'Playfair Display', serif;
+    white-space: nowrap;
 }
 
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 4rem;
+    gap: 2rem;
     margin-left: auto;
 }
 
@@ -146,18 +146,25 @@ body {
    ============================================ */
 
 .hero {
-    min-height: 100vh;
     background-color: var(--primary-dark);
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     overflow: hidden;
-    background-image: url("../img/imagen-principal.png");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-attachment: scroll;
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 .hero-content {
@@ -166,7 +173,7 @@ body {
     text-align: center;
     color: var(--white);
     animation: fadeInUp 1s ease;
-    padding: 2rem;
+    padding: 0;
 }
 
 .hero h1 {
@@ -187,9 +194,11 @@ body {
 
 @media (max-width: 1024px) {
     .hero {
-        min-height: 80vh;
-        background-size: cover;
-        background-position: center center;
+        height: 70vh;
+    }
+
+    .hero-image {
+        height: 70vh;
     }
 
     .hero h1 {
@@ -203,13 +212,19 @@ body {
 
 @media (max-width: 768px) {
     .hero {
-        min-height: 70vh;
-        background-size: cover;
-        background-position: center center;
+        height: 50vh;
+        width: 100vw;
+        margin-left: calc(-50vw + 50%);
+        margin: 0;
+        padding: 0;
+    }
+
+    .hero-image {
+        height: 50vh;
     }
 
     .hero-content {
-        padding: 1rem;
+        display: none;
     }
 
     .hero h1 {
@@ -232,9 +247,20 @@ body {
 
 @media (max-width: 540px) {
     .hero {
-        min-height: 60vh;
-        background-size: cover;
-        background-position: center center;
+        height: 40vh;
+        width: 100vw;
+        margin-left: calc(-50vw + 50%);
+        margin: 0;
+        padding: 0;
+    }
+
+    .hero-content{
+        display: none;
+    }
+    
+
+    .hero-image {
+        height: 40vh;
     }
 
     .hero h1 {
@@ -364,6 +390,7 @@ body {
 
 /* Reveal animation classes (manejadas por IntersectionObserver) */
 .about-card.reveal,
+.alliance-card.reveal,
 .service-card.reveal,
 .team-card.reveal,
 .testimonial-card.reveal,
@@ -375,6 +402,7 @@ body {
 }
 
 .about-card.visible,
+.alliance-card.visible,
 .service-card.visible,
 .team-card.visible,
 .testimonial-card.visible,
@@ -759,6 +787,7 @@ body {
 .team-slider-track {
     display: flex;
     align-items: stretch;
+    justify-content: flex-start;
     gap: 1rem;
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     touch-action: pan-y;
@@ -1032,6 +1061,142 @@ body {
 
     .ceo-image img {
         height: 300px;
+    }
+}
+
+/* ============================================
+   SECCIÓN ALIANZA
+   ============================================ */
+
+.alliance {
+    padding: 20px 0 40px 0;
+    background: var(--light-gray);
+}
+
+.alliance h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    color: var(--primary-dark);
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--gold);
+    padding-bottom: 1rem;
+    display: inline-block;
+    width: 100%;
+}
+
+.alliance-card {
+    background: var(--white);
+    border-radius: 14px;
+    border-left: 6px solid var(--gold);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: minmax(220px, 360px) 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.alliance-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.14);
+}
+
+.alliance-media {
+    width: 100%;
+}
+
+.alliance-photo-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.alliance-photo-link:hover {
+    transform: scale(1.02);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.16);
+}
+
+.alliance-photo-link img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.alliance-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary-dark);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.alliance-content h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-dark);
+    font-size: 1.8rem;
+    margin-bottom: 0.85rem;
+}
+
+.alliance-content p {
+    color: var(--text-color);
+    line-height: 1.75;
+    margin-bottom: 0.9rem;
+}
+
+.alliance-content p:last-child {
+    margin-bottom: 0;
+}
+
+.alliance-link {
+    display: inline-flex;
+    margin-top: 1rem;
+    color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 0.2rem;
+}
+
+.alliance-link:hover {
+    color: var(--gold);
+}
+
+@media (max-width: 768px) {
+    .alliance h2 {
+        font-size: 1.8rem;
+    }
+
+    .alliance-card {
+        grid-template-columns: 1fr;
+        padding: 1.4rem;
+        gap: 1rem;
+    }
+
+    .alliance-photo-link img {
+        height: 220px;
+    }
+
+    .alliance-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
+    .alliance-content h3 {
+        font-size: 1.35rem;
     }
 }
 
@@ -1586,6 +1751,13 @@ section {
     background: var(--primary-dark);
     color: var(--gold);
     transform: scale(1.05);
+}
+
+@media (min-width: 1025px) {
+    .team-slider-prev,
+    .team-slider-next {
+        display: none;
+    }
 }
 
 .services-slider {

@@ -204,7 +204,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 const revealElements = document.querySelectorAll(
-    '.about-card, .service-card, .team-card, .testimonial-card, .faq-item, .contact-form, .contact-info'
+    '.about-card, .alliance-card, .service-card, .team-card, .testimonial-card, .faq-item, .contact-form, .contact-info'
 );
 
 revealElements.forEach(el => {
@@ -606,7 +606,14 @@ function initTeamSlider() {
     function getTrackSizes(visibleCount) {
         const style = window.getComputedStyle(sliderTrack);
         const gap = parseFloat(style.gap) || 0;
-        const trackWidth = sliderTrack.clientWidth;
+        let trackWidth = sliderTrack.clientWidth;
+        
+        // Si trackWidth es 0 (aún no renderizado), calcula basado en la ventana
+        if (trackWidth === 0) {
+            const containerWidth = sliderTrack.parentElement?.clientWidth || window.innerWidth;
+            trackWidth = containerWidth * 0.9; // Aproximado 90% del contenedor
+        }
+        
         const slideWidth = Math.max(0, (trackWidth - gap * (visibleCount - 1)) / visibleCount);
         return { slideWidth, gap };
     }
@@ -698,7 +705,7 @@ function initTeamSlider() {
         const visibleCount = getVisibleCount();
         const maxIndex = Math.max(0, teamSlides.length - visibleCount);
         if (currentTeamIndex > maxIndex) {
-            currentTeamIndex = maxIndex;
+            currentTeamIndex = 0;
         }
 
         applySlideSizes();
@@ -706,7 +713,11 @@ function initTeamSlider() {
     });
 
     applySlideSizes();
-    updateSlider();
+    
+    // Usar requestAnimationFrame para asegurar que el layout esté completo
+    requestAnimationFrame(() => {
+        updateSlider();
+    });
 }
 
 if (document.readyState === 'loading') {
@@ -759,68 +770,9 @@ const teamMembersData = {
             'Diagnósticos de ahorro de agua y energía para reducción de costos operativos'
         ]
     },
-    ANA: {
-        name: 'Ana María Torres Arroyo',
-        specialty: 'Abogada',
-        img: 'img/ANA MARÍA TORRES ARROYO.jpeg',
-        perfil: 'Abogada con experiencia en asesoría jurídica a empresas en materia de servicios públicos, exenciones tributarias e impuesto predial. Ofrece acompañamiento integral en trámites administrativos y representación de clientes con ética y compromiso profesional.',
-        formacion: [
-            'Título de Abogada — Universidad'
-        ],
-        experiencia: [
-            'Asesora jurídica — Servicios públicos domiciliarios',
-            'Especialista en derecho tributario territorial',
-            'Asesora en adjudicación de apoyos y beneficios',
-        ]
-    },
-    Hernan: {
-        name: 'Hernando Alberto Atencio Cuello',
-        specialty: 'Abogado especialista en derecho administrativo',
-        img: 'img/Hernando alberto atencio cuello.jpeg',
-        perfil: 'Profesional del Derecho con experiencia en los sectores público y privado. Se caracteriza por su compromiso ético, capacidad de análisis jurídico y experiencia en procesos penales, derecho administrativo y enseñanza universitaria.',
-        formacion: [
-            'Abogado.',
-            'Especialista en Derecho Administrativo.'
-        ],
-        experiencia: [
-            'Más de 10 años como abogado penalista, participando en todas las etapas del proceso penal acusatorio.',
-            '4 años como docente universitario en asignaturas del área jurídica.',
-            'Experiencia en la Contraloría General de la República, desempeñando funciones relacionadas con el derecho administrativo y el control fiscal.',
-            
-        ]
-    },
-    Julian: {
-        name: 'Julián Santiago Díaz Briceño',
-        specialty: 'Consultor Externo',
-        img: 'img/Julián Santiago Díaz Briceño.jpeg',
-        perfil: 'Abogado especialista en Derecho Administrativo con trayectoria en entidades públicas y sector privado. Cursando Maestría en Servicios Públicos en la Universidad Externado de Colombia. Con experiencia en la Superintendencia de Servicios Públicos, el Consejo de Estado y la Escuela Judicial "Rodrigo Lara Bonilla", brinda asesoría jurídica en derecho administrativo, servicios públicos domiciliarios, procesos sancionatorios y litigio contencioso administrativo y constitucional.',
-        formacion: [
-            'Abogado especialista en Derecho Administrativo',
-            'Maestría en Servicios Públicos — Universidad Externado de Colombia (en curso)'
-        ],
-        experiencia: [
-            'Superintendencia de Servicios Públicos Domiciliarios',
-            'Consejo de Estado',
-            'Escuela Judicial "Rodrigo Lara Bonilla"',
-            'Consultor externo en asesoría jurídica a clientes en energía y servicios públicos domiciliarios'
-        ]
-    },
-    Yelenis: {
-        name: 'Yelenis Enid Navarro Gamez',
-        specialty: 'Abogada',
-        img: 'img/Yelenis Enid Navarro Gamez.jpeg',
-        perfil: 'Persona proactiva, organizada y responsable, con buenas relaciones interpersonales. Se destaca por su disposición para el aprendizaje continuo y la realización eficiente de sus labores, buscando siempre asumir nuevos retos profesionales.',
-        formacion: [
-            'Abogada – Universidad Popular del Cesar (2023).',
-            'Diplomado en Docencia Universitaria – Politécnico de Colombia.'
-        ],
-        experiencia: [
-            'Judicante Ad Honorem – Juzgado Primero Penal del Circuito Especializado de Valledupar (septiembre de 2021 – julio de 2022).',
-            'Dependiente Judicial – Despacho de la Abogada Laura Elena Luque Cadavid (febrero de 2020 – agosto de 2021).',
-            'Organización de expedientes físicos y digitales',
-            'Registro de actuaciones procesales.'
-        ]
-    }
+  
+    
+    
 };
 
 function initTeamModal() {

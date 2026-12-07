@@ -1,0 +1,336 @@
+/* ============================================
+   ALIANZAS PAGE - ESTILOS
+   ============================================ */
+
+:root {
+    --primary-dark: #0f172a;
+    --primary-gold: #c8a76a;
+    --primary-gold-soft: #e8d7ae;
+    --white: #ffffff;
+    --text-dark: #172033;
+    --text-light: #5d6777;
+    --card-bg: #ffffff;
+    --border: #e7e9ee;
+    --surface: #f5f7fb;
+    --blue-soft: #eaf2ff;
+    --amber-soft: #fff2df;
+    --shadow: rgba(15, 23, 42, 0.12);
+}
+
+body {
+    background: var(--surface);
+    color: var(--text-dark);
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+.alliance-page {
+    padding: 1rem 0 5rem;
+}
+
+.alliance-hero {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto 3rem;
+    padding: 2rem 1.25rem 0;
+    background-image: none;
+}
+
+.alliance-tag {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    background: #edf4ff;
+    color: #1d63ff;
+    font-weight: 800;
+    font-size: 0.76rem;
+    letter-spacing: 0.18rem;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.alliance-hero h1 {
+    font-size: clamp(2.3rem, 6vw, 4rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+}
+
+.alliance-hero h1 span {
+    color: #1d63ff;
+}
+
+.alliance-hero p {
+    color: var(--text-light);
+    font-size: clamp(1rem, 2.3vw, 1.2rem);
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.alliance-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.alliance-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.alliance-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 35px rgba(15, 23, 42, 0.08);
+}
+
+.alliance-card .logo-empresa {
+    width: 100%;
+    max-width: 100%;
+    height: 260px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.7rem;
+    margin-bottom: 1.7rem;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+.alliance-card .logo-empresa img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 18px;
+    display: block;
+    background: #fff;
+}
+
+.alliance-card .contenido {
+    width: 100%;
+}
+
+.alliance-card .inmobiliaria {
+    background: var(--blue-soft);
+}
+
+.alliance-card .constructora {
+    background: var(--amber-soft);
+}
+
+.alliance-card .tipo {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.14rem;
+    font-weight: 800;
+    color: #1d63ff;
+    margin-bottom: 0.7rem;
+    text-transform: uppercase;
+}
+
+.alliance-card h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 0.9rem;
+    color: var(--text-dark);
+}
+
+.alliance-card p {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.6rem;
+}
+
+.alliance-card .tipo {
+    margin-top: 0;
+}
+
+.alliance-btn,
+.cta-btn {
+    appearance: none;
+    border: none;
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 0.9rem 1.35rem;
+    border-radius: 10px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.alliance-btn:hover,
+.cta-btn:hover {
+    background: #1d63ff;
+    transform: translateY(-2px);
+}
+
+.alliance-btn span {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.cta-alliance {
+    margin-top: 4rem;
+    background: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 4.5rem 1.2rem;
+}
+
+.cta-alliance h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 0.8rem;
+}
+
+.cta-alliance p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.cta-alliance .cta-btn {
+    margin-top: 1.7rem;
+    background: #1d63ff;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 1.25rem;
+    z-index: 2000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: min(560px, 100%);
+    background: var(--white);
+    border-radius: 22px;
+    padding: 2rem 1.5rem 1.5rem;
+    box-shadow: 0 28px 80px rgba(15, 23, 42, 0.2);
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    border: none;
+    background: transparent;
+    font-size: 2rem;
+    color: #667085;
+    cursor: pointer;
+}
+
+.modal-collage[hidden],
+.modal-profile-image[hidden] {
+    display: none;
+}
+
+.modal-collage {
+    width: 100%;
+    max-width: 500px;
+    height: 350px;
+    margin: 0 auto 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+    gap: 0.5rem;
+    overflow: hidden;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-sizing: border-box;
+}
+
+.modal-collage img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.modal-profile-image {
+    display: block;
+    width: min(100%, 240px);
+    height: 240px;
+    object-fit: contain;
+    object-position: center;
+    padding: 0.5rem;
+    margin: 0 auto 1rem;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-sizing: border-box;
+}
+
+.modal-tag {
+    display: inline-block;
+    color: #1d63ff;
+    font-weight: 800;
+    font-size: 0.7rem;
+    letter-spacing: 0.12rem;
+    margin-bottom: 0.7rem;
+    text-transform: uppercase;
+}
+
+.modal-content h3 {
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.modal-content p {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+}
+
+.modal-content .modal-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: var(--primary-dark);
+    color: var(--white);
+    padding: 0.8rem 1.2rem;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .alliance-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .alliance-card {
+        padding: 1.5rem;
+    }
+
+    .alliance-hero {
+        padding-top: 1rem;
+    }
+}
