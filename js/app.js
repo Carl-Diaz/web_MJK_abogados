@@ -755,7 +755,7 @@ const teamMembersData = {
     lilly: {
         name: 'Lylly Marcela Mendoza Márquez',
         specialty: 'Ingeniera Ambiental y Sanitaria',
-        img: 'img/team/lilly_marcela.jpeg',
+        img: 'img/team/lilly_mendoza.jpeg',
         perfil: 'Profesional comprometida con la sostenibilidad y la gestión eficiente de los recursos naturales. Especialista en Gestión Ambiental y Energética con experiencia en diagnósticos ambientales, auditorías, diseño de indicadores de desempeño y programas de capacitación para empresas e instituciones.',
         formacion: [
             'Ingeniería Ambiental y Sanitaria',
