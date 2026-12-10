@@ -224,9 +224,65 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             document.querySelector(href).scrollIntoView({
                 behavior: 'smooth'
             });
+            if (window.location.hash !== href) {
+                window.history.pushState(null, '', href);
+            }
         }
     });
 });
+
+// Mantener la URL sincronizada con la sección visible
+const sectionIds = ['inicio', 'nosotros', 'ceo', 'alianza', 'propuestas', 'servicios', 'equipo', 'contacto'];
+let sectionHashFrame = null;
+
+function updateSectionHash() {
+    sectionHashFrame = null;
+
+    if (window.location.hash === '#sobre') {
+        window.history.replaceState(null, '', '#nosotros');
+    }
+
+    let activeSection = sectionIds[0];
+    const markerPosition = (navbar ? navbar.offsetHeight : 0) + 120;
+
+    sectionIds.forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        if (section && section.getBoundingClientRect().top <= markerPosition) {
+            activeSection = sectionId;
+        }
+    });
+
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+        activeSection = 'contacto';
+    }
+
+    const nextHash = `#${activeSection}`;
+    if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, '', nextHash);
+    }
+}
+
+window.addEventListener('scroll', () => {
+    if (sectionHashFrame === null) {
+        sectionHashFrame = window.requestAnimationFrame(updateSectionHash);
+    }
+}, { passive: true });
+
+window.addEventListener('hashchange', () => {
+    const section = document.querySelector(window.location.hash);
+    if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+    }
+});
+
+window.addEventListener('popstate', () => {
+    const section = document.querySelector(window.location.hash);
+    if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+    }
+});
+
+window.addEventListener('DOMContentLoaded', updateSectionHash);
 
 // ============================================
 // NAVBAR BACKGROUND ON SCROLL
