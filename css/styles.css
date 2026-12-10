@@ -9,8 +9,9 @@
 }
 
 :root {
-    --primary-dark: #0F172A;
-    --gold: #D4AF37;
+    --primary-dark: #0B0B0D;
+    --gold: #D4B15F;
+    --dark-gold-gradient: linear-gradient(135deg, #090909 0%, #15110B 55%, #30240F 78%, #A4863D 100%);
     --white: #FFFFFF;
     --light-gray: #F5F5F5;
     --dark-gray: #2D3748;
@@ -53,7 +54,7 @@ body {
    ============================================ */
 
 .navbar {
-    background: var(--primary-dark);
+    background: var(--dark-gold-gradient);
     padding: 1rem 0;
     position: sticky;
     top: 0;
@@ -131,7 +132,7 @@ body {
         left: 0;
         right: 0;
         flex-direction: column;
-        background: var(--primary-dark);
+        background: var(--dark-gold-gradient);
         padding: 1rem;
         gap: 1rem;
     }
@@ -146,7 +147,7 @@ body {
    ============================================ */
 
 .hero {
-    background-color: var(--primary-dark);
+    background: var(--dark-gold-gradient);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1134,7 +1135,7 @@ body {
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: var(--primary-dark);
+    background: var(--dark-gold-gradient);
     color: var(--gold);
     display: flex;
     align-items: center;
@@ -1442,7 +1443,7 @@ body {
 
 .contact {
     padding: 50px 0;
-    background: var(--primary-dark);
+    background: var(--dark-gold-gradient);
     color: var(--white);
 }
 
@@ -1544,7 +1545,7 @@ body {
    ============================================ */
 
 .footer {
-    background: var(--primary-dark);
+    background: var(--dark-gold-gradient);
     color: var(--white);
     padding: 40px 0 20px;
     border-top: 3px solid var(--gold);

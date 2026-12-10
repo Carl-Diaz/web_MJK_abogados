@@ -3,16 +3,17 @@
    ============================================ */
 
 :root {
-    --primary-dark: #0f172a;
-    --primary-gold: #c8a76a;
+    --primary-dark: #0b0b0d;
+    --primary-gold: #d4b15f;
     --primary-gold-soft: #e8d7ae;
+    --dark-gold-gradient: linear-gradient(135deg, #090909 0%, #15110b 55%, #30240f 78%, #a4863d 100%);
     --white: #ffffff;
-    --text-dark: #172033;
-    --text-light: #5d6777;
+    --text-dark: #171717;
+    --text-light: #68645d;
     --card-bg: #ffffff;
     --border: #e7e9ee;
     --surface: #f5f7fb;
-    --blue-soft: #eaf2ff;
+    --blue-soft: #f4ecd9;
     --amber-soft: #fff2df;
     --shadow: rgba(15, 23, 42, 0.12);
 }
@@ -39,8 +40,8 @@ body {
     display: inline-block;
     padding: 0.6rem 1rem;
     border-radius: 999px;
-    background: #edf4ff;
-    color: #1d63ff;
+    background: #f4ecd9;
+    color: #8a6b2d;
     font-weight: 800;
     font-size: 0.76rem;
     letter-spacing: 0.18rem;
@@ -56,7 +57,7 @@ body {
 }
 
 .alliance-hero h1 span {
-    color: #1d63ff;
+    color: #a4863d;
 }
 
 .alliance-hero p {
@@ -133,7 +134,7 @@ body {
     font-size: 0.75rem;
     letter-spacing: 0.14rem;
     font-weight: 800;
-    color: #1d63ff;
+    color: #8a6b2d;
     margin-bottom: 0.7rem;
     text-transform: uppercase;
 }
@@ -159,7 +160,7 @@ body {
 .cta-btn {
     appearance: none;
     border: none;
-    background: var(--primary-dark);
+    background: var(--dark-gold-gradient);
     color: var(--white);
     padding: 0.9rem 1.35rem;
     border-radius: 10px;
@@ -174,7 +175,7 @@ body {
 
 .alliance-btn:hover,
 .cta-btn:hover {
-    background: #1d63ff;
+    background: #a4863d;
     transform: translateY(-2px);
 }
 
@@ -185,7 +186,7 @@ body {
 
 .cta-alliance {
     margin-top: 4rem;
-    background: var(--primary-dark);
+    background: var(--dark-gold-gradient);
     color: var(--white);
     text-align: center;
     padding: 4.5rem 1.2rem;
@@ -206,7 +207,7 @@ body {
 
 .cta-alliance .cta-btn {
     margin-top: 1.7rem;
-    background: #1d63ff;
+    background: #a4863d;
 }
 
 .modal {
@@ -290,7 +291,7 @@ body {
 
 .modal-tag {
     display: inline-block;
-    color: #1d63ff;
+    color: #8a6b2d;
     font-weight: 800;
     font-size: 0.7rem;
     letter-spacing: 0.12rem;
@@ -314,7 +315,7 @@ body {
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    background: var(--primary-dark);
+    background: var(--dark-gold-gradient);
     color: var(--white);
     padding: 0.8rem 1.2rem;
     border-radius: 10px;
